@@ -87,7 +87,13 @@
     transition: background 0.2s ease;
     width: 100%;
   }
-  .btn-primary:hover { background: #0063c5; }
+  @media (hover: hover) {
+    .btn-primary:hover { background: #0063c5; }
+    .btn-secondary:hover { color: var(--accent); }
+    .reset-icon:hover { background: var(--selected-bg); color: var(--accent); }
+    .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-btn:hover { background: var(--bg-soft); }
+  }
 
   .btn-secondary {
     background: transparent;
@@ -100,7 +106,6 @@
     cursor: pointer;
     margin-top: 8px;
   }
-  .btn-secondary:hover { color: var(--accent); }
 
   .cover-illustration { width: 100%; margin-bottom: 24px; }
   .cover-illustration img { width: 100%; height: auto; display: block; }
@@ -146,7 +151,6 @@
     border: none;
     flex-shrink: 0;
   }
-  .reset-icon:hover { background: var(--selected-bg); color: var(--accent); }
 
   .filters {
     display: flex;
@@ -166,7 +170,6 @@
     display: flex; align-items: center; justify-content: center; gap: 6px;
     pointer-events: none;
   }
-  .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
   .filter-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .filter-chip .chip-count {
     background: rgba(255,255,255,0.25);
@@ -250,7 +253,6 @@
     width: 100%;
   }
   .cat-btn:last-child { border-bottom: none; }
-  .cat-btn:hover { background: var(--bg-soft); }
   .cat-btn:active { background: var(--selected-bg); }
   .cat-btn .cat-dot {
     width: 16px; height: 16px;
