@@ -16,7 +16,6 @@
     --bg: #ffffff;
     --bg-soft: #f4f8fe;
     --selected-bg: #ebf5ff;
-
     --primary-color: #007BEA;
     --secondary-color: #5fa8e0;
     --tertiary-color: #999999;
@@ -25,8 +24,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   body {
-    margin: 0;
-    padding: 0;
+    margin: 0; padding: 0;
     font-family: 'Aptos', 'Segoe UI', sans-serif;
     color: var(--text);
     background: var(--bg);
@@ -104,10 +102,7 @@
   }
   .btn-secondary:hover { color: var(--accent); }
 
-  .cover-illustration {
-    width: 100%;
-    margin-bottom: 24px;
-  }
+  .cover-illustration { width: 100%; margin-bottom: 24px; }
   .cover-illustration img { width: 100%; height: auto; display: block; }
 
   .progress-info {
@@ -123,8 +118,7 @@
   }
 
   .progress-bar {
-    flex: 1;
-    height: 4px;
+    flex: 1; height: 4px;
     background: var(--border);
     border-radius: 2px;
     overflow: hidden;
@@ -143,8 +137,7 @@
     color: var(--text-light);
     font-size: 16px;
     background: var(--bg-soft);
-    width: 32px;
-    height: 32px;
+    width: 32px; height: 32px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -159,14 +152,10 @@
     display: flex;
     gap: 6px;
     margin-bottom: 20px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    -webkit-overflow-scrolling: touch;
   }
-  .filters::-webkit-scrollbar { display: none; }
-
   .filter-chip {
-    background: #fff;
+    flex: 1;
+    background: var(--bg-soft);
     border: 1.5px solid var(--border);
     border-radius: 999px;
     padding: 8px 14px;
@@ -174,36 +163,20 @@
     font-weight: 600;
     font-size: 13px;
     color: var(--text-light);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    pointer-events: none;
   }
   .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
-  .filter-chip.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .filter-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .filter-chip .chip-count {
     background: rgba(255,255,255,0.25);
     border-radius: 999px;
     padding: 1px 7px;
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 11px; font-weight: 700;
   }
-  .filter-chip:not(.active) .chip-count {
-    background: var(--border);
-    color: var(--text-light);
-  }
+  .filter-chip:not(.active) .chip-count { background: var(--border); color: var(--text-light); }
 
-  .card-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
+  .card-list { display: flex; flex-direction: column; gap: 14px; }
 
   .empty-list {
     text-align: center;
@@ -224,67 +197,41 @@
     transition: all 0.25s ease;
     box-shadow: 0 1px 3px rgba(0,0,0,0.04);
   }
+  .moti-card.cat-primary { border-color: var(--primary-color); box-shadow: 0 2px 10px rgba(0,123,234,0.14); }
+  .moti-card.cat-secondary { border-color: var(--secondary-color); }
+  .moti-card.cat-tertiary { border-color: var(--tertiary-color); opacity: 0.92; }
 
-  .moti-card.cat-primary {
-    border-color: var(--primary-color);
-    box-shadow: 0 2px 10px rgba(0, 123, 234, 0.14);
-  }
-  .moti-card.cat-secondary {
-    border-color: var(--secondary-color);
-  }
-  .moti-card.cat-tertiary {
-    border-color: var(--tertiary-color);
-    opacity: 0.92;
-  }
-
-  .moti-card-body {
-    padding: 18px 18px 16px;
-  }
+  .moti-card-body { padding: 18px 18px 16px; }
 
   .moti-card-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    display: inline-flex; align-items: center; gap: 6px;
     font-family: 'Raleway', sans-serif;
-    font-weight: 700;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-    color: #fff;
+    font-weight: 700; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.6px;
+    padding: 4px 10px; border-radius: 999px;
+    margin-bottom: 10px; color: #fff;
   }
   .moti-card.cat-primary .moti-card-tag { background: var(--primary-color); }
   .moti-card.cat-secondary .moti-card-tag { background: var(--secondary-color); }
   .moti-card.cat-tertiary .moti-card-tag { background: var(--tertiary-color); }
-
-  .moti-card-tag-dot {
-    width: 6px;
-    height: 6px;
-    background: #fff;
-    border-radius: 50%;
-  }
+  .moti-card-tag-dot { width: 6px; height: 6px; background: #fff; border-radius: 50%; }
 
   .moti-card-title {
     font-family: 'Raleway', sans-serif;
     font-weight: 800;
     font-size: clamp(20px, 5vw, 24px);
     color: var(--accent);
-    margin: 0 0 8px;
-    line-height: 1.2;
+    margin: 0 0 8px; line-height: 1.2;
   }
 
   .moti-card-subtitle {
     font-size: clamp(13.5px, 3.2vw, 15px);
     color: var(--text);
-    line-height: 1.5;
-    margin: 0;
+    line-height: 1.5; margin: 0;
   }
 
   .moti-card-footer {
-    display: flex;
-    flex-direction: column;
+    display: flex; flex-direction: column;
     border-top: 1px solid var(--border);
   }
 
@@ -296,90 +243,145 @@
     text-align: left;
     cursor: pointer;
     font-family: 'Raleway', sans-serif;
-    font-weight: 600;
-    font-size: 14px;
+    font-weight: 600; font-size: 14px;
     color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    display: flex; align-items: center; gap: 12px;
     transition: background 0.15s ease;
     width: 100%;
   }
   .cat-btn:last-child { border-bottom: none; }
   .cat-btn:hover { background: var(--bg-soft); }
   .cat-btn:active { background: var(--selected-bg); }
-
   .cat-btn .cat-dot {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    border: 2px solid;
-    background: #fff;
+    width: 16px; height: 16px;
+    border-radius: 50%; flex-shrink: 0;
+    border: 2px solid; background: #fff;
     transition: all 0.2s ease;
   }
   .cat-btn[data-cat="primary"] .cat-dot { border-color: var(--primary-color); }
   .cat-btn[data-cat="secondary"] .cat-dot { border-color: var(--secondary-color); }
   .cat-btn[data-cat="tertiary"] .cat-dot { border-color: var(--tertiary-color); }
-
-  .cat-btn.selected[data-cat="primary"] .cat-dot {
-    background: var(--primary-color);
-    box-shadow: inset 0 0 0 3px #fff;
-  }
-  .cat-btn.selected[data-cat="secondary"] .cat-dot {
-    background: var(--secondary-color);
-    box-shadow: inset 0 0 0 3px #fff;
-  }
-  .cat-btn.selected[data-cat="tertiary"] .cat-dot {
-    background: var(--tertiary-color);
-    box-shadow: inset 0 0 0 3px #fff;
-  }
-
-  .cat-btn.selected {
-    background: var(--bg-soft);
-    font-weight: 700;
-    color: var(--accent-dark);
-  }
-
+  .cat-btn.selected[data-cat="primary"] .cat-dot { background: var(--primary-color); box-shadow: inset 0 0 0 3px #fff; }
+  .cat-btn.selected[data-cat="secondary"] .cat-dot { background: var(--secondary-color); box-shadow: inset 0 0 0 3px #fff; }
+  .cat-btn.selected[data-cat="tertiary"] .cat-dot { background: var(--tertiary-color); box-shadow: inset 0 0 0 3px #fff; }
+  .cat-btn.selected { background: var(--bg-soft); font-weight: 700; color: var(--accent-dark); }
   .cat-btn .cat-label { flex: 1; }
-
-  .cat-btn .cat-check {
-    color: var(--accent);
-    font-weight: 800;
-    font-size: 16px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
+  .cat-btn .cat-check { color: var(--accent); font-weight: 800; font-size: 16px; opacity: 0; transition: opacity 0.2s ease; }
   .cat-btn.selected .cat-check { opacity: 1; }
 
   .actions-bar {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 28px;
-    padding-top: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    margin-top: 28px; padding-top: 20px;
     border-top: 1px solid var(--border);
+  }
+
+  /* Phase banner */
+  .phase-banner {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-soft);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    border-left: 4px solid var(--accent);
+  }
+  .phase-banner-icon { font-size: 22px; }
+  .phase-banner-label {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700; font-size: 14px;
+    color: var(--accent-dark);
+  }
+  .phase-banner-sub { font-size: 12px; color: var(--text-light); margin: 0; }
+
+  /* Result cards */
+  .result-card {
+    background: #f6f7f9;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+  }
+  .result-card-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: clamp(15px, 4vw, 17px);
+    color: var(--accent);
+    margin: 0 0 3px;
+  }
+  .result-card-sub {
+    font-size: clamp(12px, 3vw, 13px);
+    color: var(--text-light);
+    margin: 0;
+  }
+
+  /* Comparison chart */
+  .chart-section { margin-bottom: 32px; }
+  .chart-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700; font-size: 15px;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+  .chart-row {
+    display: flex; align-items: center;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .chart-label {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700; font-size: 13px;
+    color: var(--text);
+    width: 90px; flex-shrink: 0;
+  }
+  .chart-bars { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .chart-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .chart-bar-track {
+    flex: 1; height: 14px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .chart-bar-fill {
+    height: 100%; border-radius: 999px;
+    transition: width 0.6s ease;
+  }
+  .chart-bar-count {
+    font-size: 11px; font-weight: 700;
+    color: var(--text-light);
+    width: 18px; text-align: right;
+    flex-shrink: 0;
+  }
+  .chart-legend {
+    display: flex; gap: 16px;
+    margin-top: 14px; flex-wrap: wrap;
+  }
+  .chart-legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text-light);
+  }
+  .chart-legend-dot {
+    width: 10px; height: 10px; border-radius: 50%;
   }
 
   @media (max-width: 480px) {
     .screen { padding: 28px 14px 80px; }
     .moti-card-body { padding: 16px 16px 14px; }
     .cat-btn { padding: 13px 16px; font-size: 13.5px; }
+    .result-grid { grid-template-columns: 1fr !important; }
   }
 </style>
 </head>
 <body>
 
+<!-- COVER -->
 <div class="screen" id="screen-cover">
   <div class="cover-illustration">
     <img src="https://i.imgur.com/LCS60wp.png" alt="Minhas Motivações" />
   </div>
   <h1>Minhas Motivações</h1>
-  <p class="lead">Um momento para refletir sobre o que mais te motiva no trabalho hoje.</p>
-  <p>São 10 cartas com diferentes motivações. Você vai organizá-las em três grupos, de acordo com o que é mais importante para você neste momento.</p>
+  <p class="lead">Um momento para refletir sobre o que mais te motiva no trabalho hoje — e sobre o que motiva quem você lidera.</p>
+  <p>São 10 cartas com diferentes motivações. Você vai organizá-las em três grupos duas vezes: primeiro pensando em você, depois imaginando como seu(sua) liderado(a) faria essa escolha.</p>
   <button class="btn-primary" onclick="goTo('screen-instructions')">Avançar →</button>
 </div>
 
+<!-- INSTRUCTIONS -->
 <div class="screen" id="screen-instructions" style="display:none;">
   <h2>Como funciona</h2>
   <div class="hint-box">
@@ -393,7 +395,7 @@
       <div style="width:16px; height:16px; border-radius:50%; background: var(--primary-color); flex-shrink:0;"></div>
       <div>
         <div style="font-family:'Raleway',sans-serif; font-weight:700; font-size:15px;">Motivações primárias</div>
-        <div style="font-size:13px; color:var(--text-light);">As que mais me movem hoje</div>
+        <div style="font-size:13px; color:var(--text-light);">As que mais movem no trabalho hoje</div>
       </div>
     </div>
     <div style="display:flex; gap:12px; align-items:center;">
@@ -412,24 +414,32 @@
     </div>
   </div>
 
-  <button class="btn-primary" onclick="goTo('screen-game')">Começar →</button>
+
+  <button class="btn-primary" onclick="startRound('self')">Começar →</button>
   <div style="text-align:center;">
     <button class="btn-secondary" onclick="goTo('screen-cover')">← Voltar</button>
   </div>
 </div>
 
+<!-- GAME -->
 <div class="screen" id="screen-game" style="display:none;">
+  <div class="phase-banner" id="phase-banner">
+    <div class="phase-banner-icon">👤</div>
+    <div>
+      <div class="phase-banner-label" id="phase-banner-label">Suas motivações</div>
+      <p class="phase-banner-sub" id="phase-banner-sub">Organize as cartas pensando em você</p>
+    </div>
+  </div>
+
   <div class="progress-info">
     <span id="progressText">0 de 10</span>
     <div class="progress-bar">
       <div class="progress-fill" id="progressFill"></div>
     </div>
-    <button class="reset-icon" onclick="resetGame()" title="Recomeçar">↻</button>
+    <button class="reset-icon" onclick="resetCurrentRound()" title="Recomeçar esta rodada">↻</button>
   </div>
 
   <div class="filters" id="filters">
-    <button class="filter-chip active" data-filter="all">Todas <span class="chip-count" id="count-all">10</span></button>
-    <button class="filter-chip" data-filter="pending">A organizar <span class="chip-count" id="count-pending">10</span></button>
     <button class="filter-chip" data-filter="primary">Primárias <span class="chip-count" id="count-primary">0</span></button>
     <button class="filter-chip" data-filter="secondary">Secundárias <span class="chip-count" id="count-secondary">0</span></button>
     <button class="filter-chip" data-filter="tertiary">Terciárias <span class="chip-count" id="count-tertiary">0</span></button>
@@ -438,20 +448,34 @@
   <div class="card-list" id="cardList"></div>
 
   <div id="finish-bar" style="display:none; margin-top:16px;">
-    <button class="btn-primary" onclick="goToResult()">Ver meu resultado →</button>
+    <button class="btn-primary" id="finish-btn" onclick="finishRound()">Ver resultado →</button>
   </div>
 </div>
 
+<!-- TRANSITION: round 2 -->
+<div class="screen" id="screen-transition" style="display:none;">
+  <h1>Primeira parte concluída! 🎉</h1>
+  <p class="lead">Agora, imagine como a sua pessoa liderada organizaria essas mesmas cartas.</p>
+  <p>Pense nas conversas que vocês tiveram, nos comportamentos que você observa no dia a dia. Não existe resposta certa — é um exercício de perspectiva.</p>
+  <button class="btn-primary" onclick="startRound('other')">Avançar para o(a) liderado(a) →</button>
+  <div style="text-align:center;">
+    <button class="btn-secondary" onclick="goTo('screen-game'); currentRound = 'self'; render()">← Voltar e ajustar</button>
+  </div>
+</div>
+
+<!-- RESULT -->
 <div class="screen" id="screen-result" style="display:none;">
-  <h1>Seu resultado</h1>
-  <p class="lead">Veja como você organizou suas motivações neste momento.</p>
+  <h1>Resultado comparativo</h1>
+  <p class="lead">Veja como as motivações se distribuem entre você e sua pessoa liderada.</p>
+
+  <div id="result-chart"></div>
 
   <div id="result-sections"></div>
 
   <div style="margin-top:32px;">
-    <button class="btn-primary" onclick="goTo('screen-game')">← Voltar e ajustar</button>
+    <button class="btn-primary" onclick="goTo('screen-game'); currentRound = 'self'; render()">← Voltar e ajustar</button>
     <div style="text-align:center;">
-      <button class="btn-secondary" onclick="resetGame(true); goTo('screen-game')">Limpar tudo e recomeçar</button>
+      <button class="btn-secondary" onclick="restartAll()">Recomeçar do zero</button>
     </div>
   </div>
 </div>
@@ -482,12 +506,21 @@
     tertiary: '3ª Terciária'
   };
 
-  let state = {
-    cards: {},
-    filter: 'all'
+  // Two rounds: 'self' and 'other'
+  let rounds = {
+    self:  {},
+    other: {}
   };
+  cartas.forEach(c => { rounds.self[c.id] = null; rounds.other[c.id] = null; });
 
-  cartas.forEach(c => state.cards[c.id] = null);
+  let currentRound = 'self';
+
+
+  function startRound(round) {
+    currentRound = round;
+
+    goTo('screen-game');
+  }
 
   function goTo(id) {
     document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
@@ -501,38 +534,20 @@
   }
 
   function setCategory(cardId, cat) {
-    if (state.cards[cardId] === cat) {
-      state.cards[cardId] = null;
-    } else {
-      state.cards[cardId] = cat;
-    }
+    rounds[currentRound][cardId] = rounds[currentRound][cardId] === cat ? null : cat;
     render();
   }
-
-  function setFilter(filter) {
-    state.filter = filter;
-    render();
-  }
-
-  document.getElementById('filters').addEventListener('click', (e) => {
-    const chip = e.target.closest('.filter-chip');
-    if (!chip) return;
-    setFilter(chip.dataset.filter);
-  });
 
   function getVisibleCards() {
-    if (state.filter === 'all') return cartas;
-    if (state.filter === 'pending') return cartas.filter(c => state.cards[c.id] === null);
-    return cartas.filter(c => state.cards[c.id] === state.filter);
+    return cartas;
   }
 
   function renderCard(carta) {
-    const currentCat = state.cards[carta.id];
+    const currentCat = rounds[currentRound][carta.id];
     const catClass = currentCat ? `cat-${currentCat}` : '';
     const tag = currentCat
       ? `<span class="moti-card-tag"><span class="moti-card-tag-dot"></span>${catTagLabels[currentCat]}</span>`
       : '';
-
     return `
       <article class="moti-card ${catClass}">
         <div class="moti-card-body">
@@ -541,30 +556,27 @@
           <p class="moti-card-subtitle">${carta.subtitulo}</p>
         </div>
         <div class="moti-card-footer">
-          ${['primary', 'secondary', 'tertiary'].map(cat => `
-            <button
-              class="cat-btn ${currentCat === cat ? 'selected' : ''}"
-              data-cat="${cat}"
-              onclick="setCategory('${carta.id}', '${cat}')"
-              aria-pressed="${currentCat === cat}">
+          ${['primary','secondary','tertiary'].map(cat => `
+            <button class="cat-btn ${currentCat === cat ? 'selected' : ''}" data-cat="${cat}"
+              onclick="setCategory('${carta.id}','${cat}')" aria-pressed="${currentCat === cat}">
               <span class="cat-dot"></span>
               <span class="cat-label">${catLabels[cat]}</span>
               <span class="cat-check">✓</span>
             </button>
           `).join('')}
         </div>
-      </article>
-    `;
+      </article>`;
   }
 
   function render() {
+    const cards = rounds[currentRound];
     const counts = { all: cartas.length, pending: 0, primary: 0, secondary: 0, tertiary: 0 };
     cartas.forEach(c => {
-      const cat = state.cards[c.id];
+      const cat = cards[c.id];
       if (cat === null) counts.pending++;
       else counts[cat]++;
     });
-    Object.keys(counts).forEach(key => {
+    ['primary','secondary','tertiary'].forEach(key => {
       const el = document.getElementById('count-' + key);
       if (el) el.textContent = counts[key];
     });
@@ -574,73 +586,149 @@
     document.getElementById('progressFill').style.width = (organizadas / cartas.length * 100) + '%';
 
     document.querySelectorAll('.filter-chip').forEach(chip => {
-      chip.classList.toggle('active', chip.dataset.filter === state.filter);
     });
+
+    // Phase banner
+    const isSelf = currentRound === 'self';
+    document.getElementById('phase-banner-label').textContent = isSelf ? 'Suas motivações' : 'Motivações do(a) liderado(a)';
+    document.getElementById('phase-banner-sub').textContent = isSelf
+      ? 'Organize as cartas pensando em você'
+      : 'Organize pensando em como seu(sua) liderado(a) se motiva';
+    document.querySelector('.phase-banner-icon').textContent = isSelf ? '👤' : '👥';
 
     const listEl = document.getElementById('cardList');
     const visible = getVisibleCards();
-
     if (visible.length === 0) {
-      const msgs = {
-        pending: 'Você já organizou todas as cartas ✨',
-        primary: 'Nenhuma carta marcada como primária ainda.',
-        secondary: 'Nenhuma carta marcada como secundária ainda.',
-        tertiary: 'Nenhuma carta marcada como terciária ainda.'
-      };
-      listEl.innerHTML = `<div class="empty-list">${msgs[state.filter] || 'Nenhuma carta para mostrar.'}</div>`;
+      listEl.innerHTML = `<div class="empty-list">Nenhuma carta para mostrar.</div>`;
     } else {
       listEl.innerHTML = visible.map(renderCard).join('');
     }
 
     const finishBar = document.getElementById('finish-bar');
-    if (finishBar) finishBar.style.display = counts.pending === 0 ? 'block' : 'none';
+    const finishBtn = document.getElementById('finish-btn');
+    if (counts.pending === 0) {
+      finishBar.style.display = 'block';
+      if (currentRound === 'self') {
+        finishBtn.textContent = 'Continuar →';
+      } else {
+        finishBtn.textContent = 'Ver comparativo →';
+      }
+    } else {
+      finishBar.style.display = 'none';
+    }
   }
 
-  function goToResult() {
-    const groups = { primary: [], secondary: [], tertiary: [] };
+  function finishRound() {
+    if (currentRound === 'self') {
+      goTo('screen-transition');
+    } else {
+      buildResult();
+      goTo('screen-result');
+    }
+  }
+
+  function resetCurrentRound() {
+    cartas.forEach(c => rounds[currentRound][c.id] = null);
+
+    render();
+  }
+
+  function restartAll() {
+    cartas.forEach(c => { rounds.self[c.id] = null; rounds.other[c.id] = null; });
+    currentRound = 'self';
+
+    goTo('screen-cover');
+  }
+
+  function buildResult() {
+    // Chart: for each carta, show self vs other category
+    const catOrder = ['primary', 'secondary', 'tertiary'];
+    const catColors = {
+      primary: '#007BEA',
+      secondary: '#5fa8e0',
+      tertiary: '#999'
+    };
+    const catNames = {
+      primary: 'Primárias',
+      secondary: 'Secundárias',
+      tertiary: 'Terciárias'
+    };
+
+    // Count per category per round
+    const selfCount   = { primary: 0, secondary: 0, tertiary: 0 };
+    const otherCount  = { primary: 0, secondary: 0, tertiary: 0 };
     cartas.forEach(c => {
-      const cat = state.cards[c.id];
-      if (cat) groups[cat].push(c);
+      if (rounds.self[c.id])  selfCount[rounds.self[c.id]]++;
+      if (rounds.other[c.id]) otherCount[rounds.other[c.id]]++;
     });
 
-    const colors = { primary: 'var(--primary-color)', secondary: 'var(--secondary-color)', tertiary: 'var(--tertiary-color)' };
-    const labels = { primary: 'Motivações primárias', secondary: 'Motivações secundárias', tertiary: 'Motivações terciárias' };
-    const descs = { primary: 'As que mais te movem hoje', secondary: 'Importantes, mas não são as principais', tertiary: 'As que são menos importantes hoje' };
-
-    const html = ['primary', 'secondary', 'tertiary'].map(cat => {
-      const cards = groups[cat];
-      if (!cards.length) return '';
-
-      const items = cards.map(c => `
-        <article class="moti-card" style="border:none; background:#f6f7f9; box-shadow:none;">
-          <div class="moti-card-body" style="padding:14px 16px;">
-            <h3 class="moti-card-title" style="font-size:clamp(17px,4vw,19px); margin-bottom:4px;">${c.titulo}</h3>
-            <p class="moti-card-subtitle" style="font-size:clamp(13px,3vw,15px);">${c.subtitulo}</p>
+    // Bar chart HTML
+    const chartHtml = `
+      <div class="chart-section">
+        <div class="chart-title">Distribuição por grupo</div>
+        ${catOrder.map(cat => `
+          <div class="chart-row">
+            <div class="chart-label">${catNames[cat]}</div>
+            <div class="chart-bars">
+              <div class="chart-bar-wrap">
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" style="width:${selfCount[cat]/cartas.length*100}%; background:#FF5527;"></div>
+                </div>
+                <div class="chart-bar-count">${selfCount[cat]}</div>
+              </div>
+              <div class="chart-bar-wrap">
+                <div class="chart-bar-track">
+                  <div class="chart-bar-fill" style="width:${otherCount[cat]/cartas.length*100}%; background:#FFB93E;"></div>
+                </div>
+                <div class="chart-bar-count">${otherCount[cat]}</div>
+              </div>
+            </div>
           </div>
-        </article>`).join('');
+        `).join('')}
+        <div class="chart-legend">
+          <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#FF5527;"></div> Você</div>
+          <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#FFB93E;"></div> Seu(sua) liderado(a)</div>
+        </div>
+      </div>`;
+
+    document.getElementById('result-chart').innerHTML = chartHtml;
+
+    // Cards por grupo lado a lado
+    const sectionsHtml = catOrder.map(cat => {
+      const selfCards  = cartas.filter(c => rounds.self[c.id]  === cat);
+      const otherCards = cartas.filter(c => rounds.other[c.id] === cat);
+      if (!selfCards.length && !otherCards.length) return '';
+
+      const renderMiniCard = (c, bgColor) => `
+        <div style="background:${bgColor}18; border-radius:12px; padding:14px 16px; margin-bottom:8px;">
+          <div style="font-family:'Raleway',sans-serif; font-weight:800; font-size:15px; color:#210000; margin-bottom:3px;">${c.titulo}</div>
+          <div style="font-size:12px; color:var(--text-light); line-height:1.4;">${c.subtitulo}</div>
+        </div>`;
+
+      const emptyMsg = `<div style="font-size:13px; color:var(--text-light); font-style:italic; padding:8px 0;">Nenhuma carta neste grupo.</div>`;
+
+      const catDescsMap = { primary: 'As que mais movem no trabalho hoje', secondary: 'Importantes, mas não são as principais', tertiary: 'As que são menos importantes hoje' };
 
       return `
-        <div style="margin-bottom:28px;">
-          <div style="margin-bottom:12px;">
-            <div style="font-family:'Raleway',sans-serif; font-weight:700; font-size:18px;">${labels[cat]}</div>
-            <div style="font-size:13px; color:var(--text-light);">${descs[cat]}</div>
+        <div style="margin-bottom:36px;">
+          <div style="margin-bottom:16px;">
+            <div style="font-family:'Raleway',sans-serif; font-weight:800; font-size:20px; color:#210000;">${catNames[cat]}</div>
+            <div style="font-size:13px; color:var(--text-light);">${catDescsMap[cat]}</div>
           </div>
-          <div style="display:flex; flex-direction:column; gap:10px;">${items}</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;" class="result-grid">
+            <div>
+              <div style="font-family:'Raleway',sans-serif; font-weight:800; font-size:14px; color:#FF5527; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">Você</div>
+              ${selfCards.length ? selfCards.map(c => renderMiniCard(c, '#FF5527')).join('') : emptyMsg}
+            </div>
+            <div>
+              <div style="font-family:'Raleway',sans-serif; font-weight:800; font-size:14px; color:#FFB93E; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">Liderado(a)</div>
+              ${otherCards.length ? otherCards.map(c => renderMiniCard(c, '#FFB93E')).join('') : emptyMsg}
+            </div>
+          </div>
         </div>`;
     }).join('');
 
-    document.getElementById('result-sections').innerHTML = html;
-    goTo('screen-result');
-  }
-
-  function resetGame(skipConfirm) {
-    const algumaMarcada = cartas.some(c => state.cards[c.id] !== null);
-    if (!algumaMarcada) return;
-    if (skipConfirm || confirm('Tem certeza que quer limpar tudo e começar de novo?')) {
-      cartas.forEach(c => state.cards[c.id] = null);
-      state.filter = 'all';
-      render();
-    }
+    document.getElementById('result-sections').innerHTML = sectionsHtml;
   }
 
   render();
